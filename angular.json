@@ -1,0 +1,123 @@
+{
+    "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+    "version": 1,
+    "newProjectRoot": "projects",
+    "projects": {
+        "@snomed/ui-components": {
+            "projectType": "library",
+            "root": "projects/snomed/ui-components",
+            "sourceRoot": "projects/snomed/ui-components/src",
+            "prefix": "lib",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/snomed/ui-components/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/snomed/ui-components/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:karma",
+                    "options": {
+                        "tsConfig": "projects/snomed/ui-components/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "workspace": {
+            "projectType": "application",
+            "schematics": {
+                "@schematics/angular:component": {
+                    "style": "scss"
+                }
+            },
+            "root": "projects/workspace",
+            "sourceRoot": "projects/workspace/src",
+            "prefix": "app",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:application",
+                    "options": {
+                        "browser": "projects/workspace/src/main.ts",
+                        "tsConfig": "projects/workspace/tsconfig.app.json",
+                        "inlineStyleLanguage": "scss",
+                        "assets": [
+                            {
+                                "glob": "**/*",
+                                "input": "projects/workspace/public"
+                            }
+                        ],
+                        "styles": [
+                            "projects/workspace/src/styles.scss"
+                        ],
+                        "server": "projects/workspace/src/main.server.ts",
+                        "outputMode": "server",
+                        "ssr": {
+                            "entry": "projects/workspace/src/server.ts"
+                        },
+                        "preserveSymlinks": true
+                    },
+                    "configurations": {
+                        "production": {
+                            "budgets": [
+                                {
+                                    "type": "initial",
+                                    "maximumWarning": "500kB",
+                                    "maximumError": "1MB"
+                                },
+                                {
+                                    "type": "anyComponentStyle",
+                                    "maximumWarning": "4kB",
+                                    "maximumError": "8kB"
+                                }
+                            ],
+                            "outputHashing": "all"
+                        },
+                        "development": {
+                            "optimization": false,
+                            "extractLicenses": false,
+                            "sourceMap": true
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "serve": {
+                    "builder": "@angular/build:dev-server",
+                    "configurations": {
+                        "production": {
+                            "buildTarget": "workspace:build:production"
+                        },
+                        "development": {
+                            "buildTarget": "workspace:build:development"
+                        }
+                    },
+                    "defaultConfiguration": "development"
+                },
+                "extract-i18n": {
+                    "builder": "@angular/build:extract-i18n"
+                },
+                "test": {
+                    "builder": "@angular/build:karma",
+                    "options": {
+                        "tsConfig": "projects/workspace/tsconfig.spec.json",
+                        "inlineStyleLanguage": "scss",
+                        "assets": [
+                            {
+                                "glob": "**/*",
+                                "input": "projects/workspace/public"
+                            }
+                        ],
+                        "styles": [
+                            "projects/workspace/src/styles.scss"
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}
